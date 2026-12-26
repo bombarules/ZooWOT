@@ -287,6 +287,8 @@ nav.tabs{border-radius:22px 22px 0 0}
 .about a,.gb a{color:var(--title);font-weight:600}
 .setrow{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:.8rem 1rem;color:var(--ink)}
 .setrow .em{font-size:1.7rem}.setrow b{display:block;font-family:var(--display);font-size:1.05rem}.setrow .chev{font-size:1.6rem;color:var(--muted)}
+.body.tap{cursor:pointer}
+input[type=number]{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:.6rem .7rem;min-height:44px}
 input[type=time]{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:.5rem .7rem;min-height:44px}
 </style>
 </head>
@@ -345,7 +347,7 @@ const MARK_PRESETS = {
 };
 const ICONS = [{id:'a', name:'Pink crow', src:'data:image/jpeg;base64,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'},{id:'b', name:'Sparkle squirrel', src:'data:image/jpeg;base64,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'},{id:'c', name:'Crow and squirrel', src:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCABIAEgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDdooorpP2QKK2PD/hbUPEMh+zoI4FOHnk+6PYep9hXfad8OdFtFBuRLeydzI21fwUf1JqXJI8vGZvhsK+WbvLsjyrBpK9p/wCES0Dbt/sizx/uc/nWXqPw50W7Um2EtlJ2Mbbl/wC+T/Qil7RHDT4lw0naUWv69TyqitjxB4W1Dw9IPtCCSBjhJ4/un2PofY1j1adz3qVaFWKnTd0wooooNArY8LeH38Q6otvlkgQb5nH8K+g9z0FY9erfDnTltPD4uSv7y7cuT/sjhR+hP41MnZHl5vjHhcM5x+J6I3nk0/QdODSSW9jZW6gbpHCIg9yf8mprW6gvreO5tZoriCQbkkiYMrj1BHBriPjZoFz4h8AXkNpDNcTQOlwIogSzAHDEAckhSSMV4d4E1bxfrJt/BGkXeo2Fq935sjxwOGth/E5cYIj6HGcE++RWFz83nN3u9bn1VNNFbQyTzSLHFGpd3Y4CqBkk+1JBcQ3UfmQSxypkjcjAjP1Fcr4l0mW18GW+nXWpXl8sTxpcXMql5pxk4yEHPzFeO4GCe9c5oviO80mZ9NjdorK6cpbtKm1oCw2KRnsDjg+hrnqYhQqKD6m8KLlByR6ZdWsN5byW1zEssMi7WRhwRXjvinw+/h7VGt8l4HG+Fz/EvofcdDXcfCmd7nwbbyTT3FxcedMs8s8pkLyK5BKk/wAPAwPrU3xG05bvw+bkL+8tHDg/7J4YfqD+FdVOR62SYyWHxKpN+7J2+fRnlNFFFbn34o617R4S2/8ACMaZt6fZ1/PvXi1ep/DbUlu9BNoW/e2chQj/AGG+ZT/MfhUVNj53iWm5YaMl0f8AmakHimwm1HU7EiaKTTUMkrOMBlHUrz24/MVm23i/RLPw7JrkENwsDTeU0J5k3+mCcdMnr6965z4lWdxp+tR31nlf7TgNpIB/E3Ax+I2/lWenhy4h8VweFndnsxOl2wPddg3H9CKz5Iu0mcGHyzCToxquTSa5mr9I/F+Ox3Gu+OtJ0gR28oupp54g5igG10VhkZORtOOw5rnpLvwffWAvTpmo6qru0cls5aQxE/N8wJ6HscmlGo23hLx5qt1rMUix3g3W9wE3bVOOB+AwcdMVZ8DH+0vE2t63ZQPb6dMNkYI272yD0/Ak+m6lKnCWslexm8FQpUHU5XZRT5r2Um/s7dL+umpc8OeNNJuHtdL0rRb22t93lJ5cKiKLvzg8VteLdv8AwjGp7un2dvz7Vg/Ck/8AEivMHj7Y3Q/7K1Y+JOpLaaCLQN+8vJAgH+wvzMf5D8aq3vWRy1cNCOYxoUI2tJdb+dzy09aKSitj78K1PDevy+HNUS9VWkhYeXcRL1eP29weR+I71l0UMzrUY1oOnNXTPd7aez1W1gu4GhuYHxJFJgMPqM9D+oqbyo/N83y08zG3ftG7HpnrivFNC8R6n4bmZ7CRXhc7pLWXPlufUd1b3H45rvNO+KWh3CgX63Gmy9xKhdPwdc/qBWLg1sfB43JMTh5P2aco+W/zR1lxa294nl3MEU6A52yIGGfxp8caQoscaKiKMKqjAH0ArE/4Trwvs3/29YY/66c/l1rL1H4paHbqRYLcalL2ESFE/F2x+gNLlZw08FiqnuRg/uZ1E81lpFnNcSmG0togZJGChVHvx1J/M1474k1+XxHqj3rK0cKjy7eJuqR57+5PJ/AdqbrviPU/EkyvfyKkKHdFaxZ8tD6nuze5/DFZtaxjbc+wyjKHhf31bWb/AA/4IUUUVR7wUUUUAFFFFABtGc7Rn6UUUUAFFFFABRRRQB//2Q=='}];
 /* =================== Update banner =================== */
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 let updLatest = null;
 async function checkUpdate(){
   if(inClaude() || !/^https?:/.test(location.protocol)) return;
@@ -644,7 +646,7 @@ function timelineItems(todayOnly, animalId){
 function timelineHtml(todayOnly, animalId){
   const items = timelineItems(todayOnly, animalId).slice(0, 60);
   if(!items.length) return `<div class="empty">${todayOnly?'Nothing logged yet today. Count who’s visiting above, or log a feeding.':'No history yet.'}</div>`;
-  return `<ul class="timeline">${items.map(i=>`<li class="${i.cls}"><span class="t">${todayOnly?fmtTime(i.t):fmtDay(i.t)}</span><span class="body">${i.html}</span><button class="x" data-act="delItem" data-kind="${i.kind}" data-id="${i.id}" aria-label="Delete entry">×</button></li>`).join('')}</ul>`;
+  return `<ul class="timeline">${items.map(i=>`<li class="${i.cls}"><span class="t">${todayOnly?fmtTime(i.t):fmtDay(i.t)}</span><span class="body tap" data-act="openEdit" data-kind="${i.kind}" data-id="${i.id}" role="button" tabindex="0" aria-label="Edit entry">${i.html}</span><button class="x" data-act="openEdit" data-kind="${i.kind}" data-id="${i.id}" aria-label="Edit entry">✏️</button></li>`).join('')}</ul>`;
 }
 
 /* ---------- Animals ---------- */
@@ -692,7 +694,7 @@ function viewFeed(){
     <h2>Recent</h2>
     ${recent.length ? `<ul class="timeline">${recent.map(r=>{
       const gone = r.gone_at ? Math.round((new Date(r.gone_at)-new Date(r.fed_at))/60000) : null;
-      return `<li class="feed"><span class="t">${fmtDay(r.fed_at)}<br>${fmtTime(r.fed_at)}</span><span class="body"><b>${esc((FOOD[r.food]||{name:r.food}).name)}</b>${r.test_id?' <span class="tag">🧪 test</span>':''}${r.amount?` · ${esc(r.amount)}`:''}${r.by_name?` <span class="by">· ${esc(r.by_name)}</span>`:''}${r.spot&&r.spot!=='Anywhere'?` <span class="muted">at ${esc(r.spot)}</span>`:''}<div style="margin-top:.3rem">${gone!==null?`<span class="tag good">Gone in ${gone} min</span>`:`<button class="btn" style="min-height:36px;padding:.3rem .7rem" data-act="gone" data-id="${r.id}">All gone</button>`}</div></span><button class="x" data-act="delItem" data-kind="feedings" data-id="${r.id}" aria-label="Delete feeding">×</button></li>`;}).join('')}</ul>` : `<div class="empty">No feedings logged yet.</div>`}
+      return `<li class="feed"><span class="t">${fmtDay(r.fed_at)}<br>${fmtTime(r.fed_at)}</span><span class="body"><b>${esc((FOOD[r.food]||{name:r.food}).name)}</b>${r.test_id?' <span class="tag">🧪 test</span>':''}${r.amount?` · ${esc(r.amount)}`:''}${r.by_name?` <span class="by">· ${esc(r.by_name)}</span>`:''}${r.spot&&r.spot!=='Anywhere'?` <span class="muted">at ${esc(r.spot)}</span>`:''}<div style="margin-top:.3rem">${gone!==null?`<span class="tag good">Gone in ${gone} min</span>`:`<button class="btn" style="min-height:36px;padding:.3rem .7rem" data-act="gone" data-id="${r.id}">All gone</button>`}</div></span><button class="x" data-act="openEdit" data-kind="feedings" data-id="${r.id}" aria-label="Edit feeding">✏️</button></li>`;}).join('')}</ul>` : `<div class="empty">No feedings logged yet.</div>`}
   </section>`;
 }
 function foodHint(f){
@@ -862,6 +864,7 @@ function renderSheet(){
   else if(sheetState.type==='photo'){ el.innerHTML = photoSheet(); }
   else if(sheetState.type==='recap'){ el.innerHTML = recapSheet(); }
   else if(sheetState.type==='customize'){ el.innerHTML = customizeSheet(); }
+  else if(sheetState.type==='edit'){ if(sheetState.fresh){ el.innerHTML = editSheet(); sheetState.fresh=false; } }
   el.scrollTop = y;
 }
 function animalSheet(a){
@@ -875,7 +878,7 @@ function animalSheet(a){
     ${photos.map(p=>`<figure class="${cover&&cover.id===p.id?'cover':''}"><img src="${esc(photoSrc(p))}" alt="Photo of ${esc(a.name)}"><div class="pa"><button data-act="setCover" data-id="${p.id}">${cover&&cover.id===p.id?'Cover':'Make cover'}</button><button data-act="delPhoto" data-id="${p.id}" aria-label="Delete photo">Delete</button></div></figure>`).join('')}
     <label class="addph">＋ Add photo<input type="file" accept="image/*" data-photo-for="${a.id}"></label>
   </div>
-  <label class="f" for="aName">Name</label>
+  <label class="f" for="aName">Name ✏️</label>
   <input type="text" id="aName" data-field="name" value="${esc(a.name)}" placeholder="e.g. Scout">
   <label class="f" for="aSpecies">Species</label>
   <select id="aSpecies" data-field="species">${SPECIES.map(s=>`<option value="${s.id}" ${s.id===a.species?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
@@ -1201,7 +1204,7 @@ function giftShelfHtml(){
   ${gifts.length ? `<div class="gifts">${gifts.map(g => { const p = g.photo_id && S.photos[g.photo_id] && !S.photos[g.photo_id].deleted ? S.photos[g.photo_id] : null; const a = g.animal_id && S.animals[g.animal_id];
     return `<div class="gift"><div class="gph">${p ? `<img src="${esc(photoSrc(p))}" alt="" data-act="viewPhoto" data-id="${p.id}">` : '<span aria-hidden="true">🎁</span>'}</div>
       <div class="gm"><b>${esc(g.text || g.tag || 'A gift')}</b><span class="small muted">${fmtDay(g.noted_at)}${a ? ' · from ' + esc(a.name || 'a friend') : ''}</span></div>
-      <button class="x" data-act="delItem" data-kind="notes" data-id="${g.id}" aria-label="Remove gift">×</button></div>`; }).join('')}</div>`
+      <button class="x" data-act="openEdit" data-kind="notes" data-id="${g.id}" aria-label="Edit gift">✏️</button></div>`; }).join('')}</div>`
   : `<div class="empty">No gifts yet.</div>`}</section>`;
 }
 function giftSheet(){
@@ -1433,6 +1436,47 @@ function customizeSheet(){
     <label class="chk"><input type="checkbox" id="seasonOn" ${meta.season!==false?'checked':''}>Season decorations ${season().icons.join(' ')}</label>`;
 }
 
+/* ---------- Edit any entry ---------- */
+const localVal = iso => iso ? localInput(iso) : '';
+const fromLocal = v => v ? new Date(v).toISOString() : null;
+function opt(v, label, cur){ return `<option value="${esc(v)}" ${String(v)===String(cur??'')?'selected':''}>${esc(label)}</option>`; }
+function spotOpts(cur){ const l = SPOTS.includes(cur) || !cur ? SPOTS : [cur, ...SPOTS]; return l.map(x=>opt(x,x,cur||'Anywhere')).join(''); }
+function animalOpts(cur, species){ const a = list('animals').filter(x=>!species || x.species===species || x.id===cur).sort((x,y)=>(x.name||'').localeCompare(y.name||'')); return opt('', 'None', cur||'') + a.map(x=>opt(x.id, (x.name||'Unnamed') + ' (' + spName(x.species) + ')', cur)).join(''); }
+function editSheet(){
+  const {kind, id} = sheetState, r = S[kind] && S[kind][id];
+  if(!r || r.deleted) return `<div class="grab"></div><div class="empty">This entry is gone.</div>`;
+  let f = '';
+  if(kind === 'sightings'){
+    f = `<label class="f" for="eSpecies">Animal type</label><select id="eSpecies">${SPECIES.map(x=>opt(x.id, x.icon+' '+x.name, r.species)).join('')}</select>
+      <label class="f" for="eAnimal">Which one</label><select id="eAnimal">${animalOpts(r.animal_id, r.species)}</select>
+      <label class="f" for="eCount">How many</label><input type="number" id="eCount" min="1" max="999" inputmode="numeric" value="${+r.count||1}">
+      <label class="f" for="eSpot">Where</label><select id="eSpot">${spotOpts(r.spot)}</select>
+      <label class="f" for="eWhen">When</label><input type="datetime-local" id="eWhen" value="${localVal(r.seen_at)}">
+      <label class="f" for="eNote">Note</label><input type="text" id="eNote" value="${esc(r.note||'')}">
+      <label class="f" for="eBy">Logged by</label><input type="text" id="eBy" maxlength="24" value="${esc(r.by_name||'')}">`;
+  } else if(kind === 'feedings'){
+    const known = FOODS.some(x=>x.id===r.food);
+    f = `<label class="f" for="eFood">Food</label><select id="eFood">${known?'':opt(r.food, r.food, r.food)}${FOODS.map(x=>opt(x.id, x.name, r.food)).join('')}</select>
+      <label class="f" for="eAmount">Amount</label><input type="text" id="eAmount" value="${esc(r.amount||'')}">
+      <label class="f" for="eSpot">Where</label><select id="eSpot">${spotOpts(r.spot)}</select>
+      <label class="f" for="eWhen">Put out</label><input type="datetime-local" id="eWhen" value="${localVal(r.fed_at)}">
+      <label class="f" for="eGone">All gone</label><input type="datetime-local" id="eGone" value="${localVal(r.gone_at)}">
+      <label class="f" for="eBy">Logged by</label><input type="text" id="eBy" maxlength="24" value="${esc(r.by_name||'')}">`;
+  } else if(kind === 'notes'){
+    const tags = BEHAVIORS.includes(r.tag) || !r.tag ? BEHAVIORS : [r.tag, ...BEHAVIORS];
+    f = `<label class="f" for="eAnimal">Animal</label><select id="eAnimal">${animalOpts(r.animal_id)}</select>
+      <label class="f" for="eTag">What happened</label><select id="eTag">${tags.map(x=>opt(x,x,r.tag)).join('')}</select>
+      <label class="f" for="eText">Details</label><input type="text" id="eText" value="${esc(r.text||'')}">
+      <label class="f" for="eWhen">When</label><input type="datetime-local" id="eWhen" value="${localVal(r.noted_at)}">
+      <label class="f" for="eBy">Logged by</label><input type="text" id="eBy" maxlength="24" value="${esc(r.by_name||'')}">`;
+  }
+  const title = {sightings:'Edit sighting', feedings:'Edit feeding', notes: r.kind==='gift' ? 'Edit gift' : 'Edit note'}[kind];
+  return `<div class="grab"></div><div class="sheethead"><h2 style="margin:0">${title} ✏️</h2><button class="x" data-act="closeSheet" aria-label="Close">×</button></div>
+    ${f}
+    <button class="btn primary block" style="margin-top:1rem" data-act="saveEdit">Save changes</button>
+    <button class="btn danger block" style="margin-top:.6rem" data-act="deleteEdit">Delete</button>`;
+}
+
 /* =================== Actions =================== */
 const ACTS = {
   goStorage(){ location.hash='#storage'; },
@@ -1495,6 +1539,18 @@ const ACTS = {
   markPreset(b){ const a=S.animals[sheetState.id]; const t=b.dataset.t; if((a.marks||[]).some(m=>m.text===t)) { toast('Already added'); return; } upsert('animals',{...a, marks:[...(a.marks||[]), {text:t, temporary:b.dataset.temp==='1'}]}); },
   doUpdate(){ const v = updLatest || Date.now(); persist(); setTimeout(()=>location.replace(location.pathname + '?v=' + encodeURIComponent(v) + location.hash), 300); },
   laterUpdate(){ if(updLatest) sessionStorageSet('wot-later', updLatest); $('#updBar').hidden = true; },
+  openEdit(b,e){ if(e) e.stopPropagation(); openSheet({type:'edit', kind:b.dataset.kind, id:b.dataset.id, fresh:true}); },
+  saveEdit(){
+    const {kind, id} = sheetState, r = S[kind][id]; if(!r) return;
+    const v = sel => { const el = $(sel); return el ? el.value : undefined; };
+    const by = (v('#eBy')||'').trim() || null;
+    let n = {...r, by_name:by};
+    if(kind === 'sightings') n = {...n, species:v('#eSpecies'), animal_id:v('#eAnimal')||null, count:Math.max(1, parseInt(v('#eCount'))||1), spot:v('#eSpot'), seen_at:fromLocal(v('#eWhen'))||r.seen_at, note:(v('#eNote')||'').trim()};
+    if(kind === 'feedings') n = {...n, food:v('#eFood'), amount:(v('#eAmount')||'').trim(), spot:v('#eSpot'), fed_at:fromLocal(v('#eWhen'))||r.fed_at, gone_at:fromLocal(v('#eGone'))};
+    if(kind === 'notes'){ const tag = v('#eTag'); n = {...n, animal_id:v('#eAnimal')||null, tag, kind: r.kind==='gift' || tag==='Gift left for me' ? 'gift' : 'behavior', text:(v('#eText')||'').trim(), noted_at:fromLocal(v('#eWhen'))||r.noted_at}; }
+    upsert(kind, n, {quiet:true}); closeSheet(); toast('Saved');
+  },
+  deleteEdit(){ const {kind, id} = sheetState; if(!confirm('Delete this entry?')) return; softDelete(kind, id); closeSheet(); toast('Deleted'); },
   openCustomize(){ openSheet({type:'customize'}); },
   pickTheme(b){ meta.theme = b.dataset.t; persist(); applyTheme(); renderSheet(); },
   pickIcon(b){ meta.icon = b.dataset.id; persist(); applyIcon(); render(); toast('Icon picked'); },
@@ -1559,6 +1615,7 @@ document.addEventListener('click', e=>{
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape' && sheetState) closeSheet();
+  if((e.key==='Enter'||e.key===' ') && e.target.matches('.body.tap')){ e.preventDefault(); ACTS.openEdit(e.target, e); return; }
   if((e.key==='Enter'||e.key===' ') && e.target.matches('.tile')){ e.preventDefault(); ACTS.tallyUp(e.target, e); }
 });
 let fieldTimer=null;
@@ -1579,6 +1636,7 @@ document.addEventListener('change', async e=>{
   if(t.id==='giftPhoto' && t.files && t.files[0]){ try{ giftDraft.photo = await photoDataUrl(t.files[0]); renderSheet(); }catch(err){ toast(err.message); } return; }
   if(t.id==='giftFrom'){ giftDraft.from = t.value; return; }
   if(t.id==='remOn' || t.id==='remTime'){ meta.remind={on:$('#remOn').checked, time:$('#remTime').value||'08:00'}; persist(); return; }
+  if(t.id==='eSpecies' && sheetState && sheetState.type==='edit'){ const cur=$('#eAnimal').value; $('#eAnimal').innerHTML = animalOpts(cur, t.value); return; }
   if(t.id==='seasonOn'){ meta.season = t.checked; persist(); render(); return; }
   if(t.dataset && t.dataset.act==='markTemp'){ ACTS.markTemp(t); return; }
   if(t.dataset && t.dataset.field==='species' && sheetState){ const a=S.animals[sheetState.id]; upsert('animals',{...a, species:t.value}); return; }
