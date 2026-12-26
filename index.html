@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#FFF0F6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WOT">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" id="touchIcon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" id="favIcon" href="icon-192.png">
 <link rel="manifest" id="manifestLink" href="manifest.json">
@@ -304,6 +306,11 @@ input[type=time]{border:1.5px solid var(--line);background:var(--surface);border
   <button class="btn" data-act="doUpdate">Update</button>
   <button class="x" data-act="laterUpdate" aria-label="Later">×</button>
 </div>
+<div class="updbar" id="iosHint" hidden>
+  <span class="em" aria-hidden="true">📲</span>
+  <span class="txt"><b>Add WOT to your Home Screen</b>Tap <span aria-label="Share">⬆️</span> Share, then “Add to Home Screen”.</span>
+  <button class="x" data-act="hideIosHint" aria-label="Close">×</button>
+</div>
 <main id="view" aria-live="polite"></main>
 
 <nav class="tabs" aria-label="Sections">
@@ -352,8 +359,22 @@ const MARK_PRESETS = {
   other:['Limp','Scar','Missing limb']
 };
 const ICONS = [{id:'a', name:'Pink crow', src:'data:image/jpeg;base64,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'},{id:'b', name:'Sparkle squirrel', src:'data:image/jpeg;base64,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'},{id:'c', name:'Crow and squirrel', src:'data:image/jpeg;base64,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'}];
+/* =================== Install on iPhone =================== */
+function iosInstallHint(){
+  try{
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+    if(!ios || standalone || inClaude() || localStorage.getItem('wot-ios-hint')) return;
+    const b = document.getElementById('iosHint'); if(b) b.hidden = false;
+  }catch(e){}
+}
+function registerSW(){
+  if(inClaude() || !('serviceWorker' in navigator) || !/^https?:/.test(location.protocol)) return;
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
 /* =================== Update banner =================== */
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 let updLatest = null;
 async function checkUpdate(){
   if(inClaude() || !/^https?:/.test(location.protocol)) return;
@@ -1560,6 +1581,7 @@ const ACTS = {
     upsert(kind, n, {quiet:true}); closeSheet(); toast('Saved');
   },
   deleteEdit(){ const {kind, id} = sheetState; if(!confirm('Delete this entry?')) return; softDelete(kind, id); closeSheet(); toast('Deleted'); },
+  hideIosHint(){ try{ localStorage.setItem('wot-ios-hint','1'); }catch(e){} $('#iosHint').hidden = true; },
   openCustomize(){ openSheet({type:'customize'}); },
   pickTheme(b){ meta.theme = b.dataset.t; persist(); applyTheme(); renderSheet(); },
   pickIcon(b){ meta.icon = b.dataset.id; persist(); applyIcon(); render(); toast('Icon picked'); },
@@ -1713,7 +1735,7 @@ create policy "zoo photos update" on storage.objects for update to anon using (b
   await idb.open();
   const s = await idb.get('state'); if(s) for(const k of KINDS) S[k] = s[k] || {};
   const m = await idb.get('meta'); if(m) meta = {...meta, ...m, dirty:m.dirty||{}, pulled:m.pulled||{}, supa:m.supa||{url:'',key:''}};
-  applyTheme(); render(); updatePill(); applyIcon(); checkUpdate(); queueStickers();
+  applyTheme(); render(); updatePill(); applyIcon(); checkUpdate(); queueStickers(); registerSW(); iosInstallHint();
   if(initSupabase()) sync();
   initClaudeDb();
   initSample();
