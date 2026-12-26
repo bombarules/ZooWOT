@@ -100,3 +100,12 @@ drop policy if exists "zoo photos update" on storage.objects;
 create policy "zoo photos read"   on storage.objects for select to anon using (bucket_id = 'zoo-photos');
 create policy "zoo photos write"  on storage.objects for insert to anon with check (bucket_id = 'zoo-photos');
 create policy "zoo photos update" on storage.objects for update to anon using (bucket_id = 'zoo-photos');
+
+-- WOT 1.2: family names, camera stills, weather tags, food tests
+alter table sightings add column if not exists by_name text;
+alter table sightings add column if not exists photo_id text;
+alter table sightings add column if not exists weather jsonb;
+alter table feedings add column if not exists by_name text;
+alter table feedings add column if not exists test_id text;
+alter table notes add column if not exists by_name text;
+alter table notes add column if not exists photo_id text;
